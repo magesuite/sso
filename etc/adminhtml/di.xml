@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\User\Block\User\Edit\Tab\Main">
+        <plugin name="add_allow_sso_field" type="MageSuite\Sso\Plugin\Magento\User\Block\User\Edit\Tab\Main\AddAllowSsoField" sortOrder="10"/>
+    </type>
+    <type name="Magento\Framework\Session\SaveHandler\Redis\Config">
+        <plugin name="limit_sso_session" type="MageSuite\Sso\Plugin\Magento\Framework\Session\SaveHandler\Redis\Config\LimitSsoSession" sortOrder="10"/>
+    </type>
+    <type name="Magento\User\Model\User">
+        <plugin name="prevent_standard_login" type="MageSuite\Sso\Plugin\Magento\User\Model\User\PreventStandardLogin" sortOrder="10"/>
+        <plugin name="force_single_sign_on_value" type="MageSuite\Sso\Plugin\Magento\User\Model\User\ForceSingleSignOnValue" sortOrder="20"/>
+    </type>
+</config>

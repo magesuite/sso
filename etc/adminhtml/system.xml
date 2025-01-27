@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="magesuite" translate="label">
+            <label>MageSuite</label>
+        </tab>
+        <section id="sso" translate="label" type="text" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Single Sign-On</label>
+            <tab>magesuite</tab>
+            <resource>MageSuite_Sso::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <field id="is_enabled" translate="label" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="client_id" type="text" translate="label" sortOrder="20" showInDefault="1">
+                    <label>OAuth Client ID</label>
+                </field>
+                <field id="client_secret" type="obscure" translate="label" sortOrder="20" showInDefault="1">
+                    <label>Client Secret</label>
+                </field>
+                <field id="application_name" type="text" translate="label" sortOrder="30" showInDefault="1">
+                    <label>Application Name</label>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

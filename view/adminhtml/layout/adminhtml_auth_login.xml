@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="MageSuite_Sso::css/google-button.css" />
+    </head>
+    <update handle="admin_login" />
+    <body>
+        <referenceContainer name="form.buttons">
+            <block class="Magento\Backend\Block\Template" name="adminhtml_sso_auth_login_buttons" template="MageSuite_Sso::sso_login_button.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Sso\ViewModel\GoogleAccountData</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>
