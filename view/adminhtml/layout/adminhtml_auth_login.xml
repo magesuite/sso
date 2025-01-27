@@ -6,7 +6,7 @@
     <update handle="admin_login" />
     <body>
         <referenceContainer name="form.buttons">
-            <block class="Magento\Backend\Block\Template" name="adminhtml_sso_auth_login_buttons" template="MageSuite_Sso::sso_login_button.phtml">
+            <block class="Magento\Backend\Block\Template" ifconfig="sso/general/is_enabled" name="adminhtml_sso_auth_login_button" template="MageSuite_Sso::sso_login_button.phtml">
                 <arguments>
                     <argument name="view_model" xsi:type="object">MageSuite\Sso\ViewModel\GoogleAccountData</argument>
                 </arguments>
