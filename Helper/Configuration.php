@@ -13,7 +13,8 @@ class Configuration
     public const XML_PATH_SSO_GENERAL_WHITELISTED_EMAIL_DOMAINS = 'sso/general/whitelisted_email_domains';
 
     public function __construct(
-        protected \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig
+        protected \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
+        protected \Magento\Framework\Encryption\EncryptorInterface $encryptor
     ) {}
 
     public function isEnabled(): bool
@@ -28,7 +29,7 @@ class Configuration
 
     public function getGoogleClientSecret(): string
     {
-        return (string)$this->scopeConfig->getValue(self::XML_PATH_SSO_GENERAL_CLIENT_SECRET);
+        return $this->encryptor->decrypt($this->scopeConfig->getValue(self::XML_PATH_SSO_GENERAL_CLIENT_SECRET));
     }
 
     public function getApplicationName(): string

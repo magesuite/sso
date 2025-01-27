@@ -19,6 +19,7 @@
                 </field>
                 <field id="client_secret" type="obscure" translate="label" sortOrder="20" showInDefault="1">
                     <label>Client Secret</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
                 </field>
                 <field id="application_name" type="text" translate="label" sortOrder="30" showInDefault="1">
                     <label>Application Name</label>
