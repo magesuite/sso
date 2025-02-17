@@ -7,7 +7,14 @@
         <plugin name="limit_sso_session" type="MageSuite\Sso\Plugin\Magento\Framework\Session\SaveHandler\Redis\Config\LimitSsoSession" sortOrder="10"/>
     </type>
     <type name="Magento\User\Model\User">
-        <plugin name="prevent_standard_login" type="MageSuite\Sso\Plugin\Magento\User\Model\User\PreventStandardLogin" sortOrder="10"/>
+        <plugin name="prevent_standard_login" type="MageSuite\Sso\Plugin\Magento\User\Model\User\PreventStandardLogin" />
         <plugin name="force_single_sign_on_value" type="MageSuite\Sso\Plugin\Magento\User\Model\User\ForceSingleSignOnValue" sortOrder="20"/>
+        <plugin name="google_identity_check" type="MageSuite\Sso\Plugin\Magento\User\Model\User\GoogleIdentityCheck" sortOrder="10"/>
+    </type>
+    <type name="Magento\Integration\Block\Adminhtml\Integration\Edit\Tab\Info">
+        <plugin name="google_auth_verififier" type="MageSuite\Sso\Plugin\Magento\Integration\Block\Adminhtml\Integration\Edit\Tab\Info\GoogleAuthVerifier"/>
+    </type>
+    <type name="Magento\User\Block\User\Edit\Tab\Main">
+        <plugin name="google_auth_verififier" type="MageSuite\Sso\Plugin\Magento\User\Block\User\Edit\Tab\Main\GoogleAuthVerifier"/>
     </type>
 </config>
