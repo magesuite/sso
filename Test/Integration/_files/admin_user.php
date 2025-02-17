@@ -1,11 +1,8 @@
 <?php
-use Magento\TestFramework\Helper\Bootstrap;
-use Magento\User\Model\UserFactory;
-use Magento\Framework\Encryption\EncryptorInterface;
 
-$objectManager = Bootstrap::getObjectManager();
-$userFactory = $objectManager->get(UserFactory::class);
-$encryptor = $objectManager->get(EncryptorInterface::class);
+$objectManager = \Magento\TestFramework\Helper\Bootstrap::getObjectManager();
+$userFactory = $objectManager->get(\Magento\User\Model\UserFactory::class);
+$encryptor = $objectManager->get(\Magento\Framework\Encryption\EncryptorInterface::class);
 
 $adminUsers = [
     [
