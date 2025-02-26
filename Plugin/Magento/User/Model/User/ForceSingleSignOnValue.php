@@ -12,7 +12,7 @@ class ForceSingleSignOnValue
 
     public function beforeSave(\Magento\User\Model\User $subject)
     {
-        if (!$this->configuration->isEnabled()) {
+        if (!$this->configuration->isEnabled() || !$subject->getEmail()) {
             return;
         }
 
