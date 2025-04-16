@@ -9,23 +9,16 @@ class Index implements \Magento\Framework\App\Action\HttpGetActionInterface
     public function __construct(
         protected \Magento\Framework\Controller\ResultFactory $resultFactory,
         protected \Magento\Framework\Message\ManagerInterface $messageManager,
-        protected \MageSuite\Sso\Service\LoginManagement $loginManagement,
-        protected \Magento\Framework\ObjectManagerInterface $objectManager,
-        protected \Magento\Framework\Module\Manager $moduleManager
+        protected \MageSuite\Sso\Model\SsoSessionManager $ssoSessionManagement,
     ) {
     }
 
-    public function execute()
+    public function execute(): \Magento\Framework\Controller\ResultInterface
     {
         $resultRedirect = $this->resultFactory->create(\Magento\Framework\Controller\ResultFactory::TYPE_REDIRECT);
 
         try {
-            $this->loginManagement->execute();
-
-            if ($this->moduleManager->isEnabled('Magento_TwoFactorAuth')) {
-                $tfaSession = $this->objectManager->get(\Magento\TwoFactorAuth\Api\TfaSessionInterface::class);
-                $tfaSession->grantAccess();
-            }
+            $this->ssoSessionManagement->loginUser();
         } catch (\Exception $e) {
             $this->messageManager->addErrorMessage($e->getMessage());
         }

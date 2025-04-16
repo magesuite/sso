@@ -1,37 +1,43 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MageSuite\Sso\Service;
 
 class ReplacePasswordWithGoogleAuthNotice
 {
+    public const CURRENT_USER_VERIFICATION_FIELDSET_ID = 'current_user_verification_fieldset';
+    public const CURRENT_PASSWORD_ELEMENT_ID = 'current_password';
+
     public function __construct(
-        protected \Magento\Framework\View\LayoutInterface $layout
+        protected \Magento\Framework\View\LayoutInterface $layout,
+        protected \MageSuite\Sso\Model\SsoSessionManager $ssoSessionManager,
     ) {
     }
 
-    public function execute(\Magento\Framework\Data\Form $form)
+    public function execute(\Magento\Framework\Data\Form $form): void
     {
-        $currentUserVerificationFieldset = $form->getElement('current_user_verification_fieldset');
-        $currentUserVerificationFieldset->removeField('current_password');
+        if (!$this->ssoSessionManager->isLoggedBySso()) {
+            return;
+        }
 
-        $currentUserVerificationFieldset->addField(
-            'current_password',
-            'hidden',
-            [
-                'name' => 'current_password',
-                'id' => 'current_password',
-                'title' => __('Your Password'),
-                'value' => '1'
-            ]
-        );
+        $fieldset = $form->getElement(self::CURRENT_USER_VERIFICATION_FIELDSET_ID);
 
-        $currentUserVerificationFieldset->addField(
-            'google_sso',
+        if (!$fieldset) {
+            return;
+        }
+
+        $fieldset->getForm()->getElement(self::CURRENT_PASSWORD_ELEMENT_ID)
+            ->setType(\Magento\Ui\Component\Form\Element\Hidden::NAME)
+            ->setValue($this->ssoSessionManager->getSsoToken());
+
+        $fieldset->addField(
+            'sso_auth_notice',
             'note',
             [
                 'text' => $this->layout
-                    ->createBlock(\Magento\Framework\View\Element\Template::class)
-                    ->setTemplate('MageSuite_Sso::auth_notice.phtml')->toHtml()
+                    ->createBlock(\MageSuite\Sso\Block\Adminhtml\Sso\AuthNotice::class)
+                    ->toHtml()
             ]
         );
     }

@@ -6,42 +6,36 @@ namespace MageSuite\Sso\Service;
 
 class Authentication
 {
+    public const SSO_TOKEN = 'sso_token';
+
     public function __construct(
         protected \Magento\Backend\Model\Auth\Session $authSession,
-        protected \Magento\Framework\App\ResourceConnection $resourceConnection,
-        protected \Magento\User\Model\UserFactory $userFactory,
-        protected \Magento\User\Model\ResourceModel\User\CollectionFactory $userCollectionFactory
+        protected \Magento\Framework\Module\Manager $moduleManager,
+        protected \MageSuite\Sso\Model\Validator\SsoUserValidator $ssoUserValidator,
+        protected \Magento\TwoFactorAuth\Api\TfaSessionInterface $tfaSession,
     ) {
     }
 
-    public function execute(string $email): bool
+    public function authorize(\Magento\User\Api\Data\UserInterface $user): void
     {
-        $this->loginAdminUserByEmail($email);
-
-        return true;
-    }
-
-    public function loginAdminUserByEmail(string $email): void
-    {
-        $user = $this->getAdminUserByEmail($email);
-
-        if (!$user->getId()) {
-            throw new \Magento\Framework\Exception\NoSuchEntityException(__('Admin user with the specified email does not exist.'));
-        }
-
-        if (!$user->getIsActive()) {
-            throw new \Magento\Framework\Exception\AuthenticationException(__('The admin user is inactive.'));
+        if (!$this->ssoUserValidator->validate($user)) {
+            throw new \Magento\Framework\Exception\LocalizedException(
+                __('User is not allowed to login via SSO')
+            );
         }
 
         $this->authSession->setUser($user);
+        $this->authSession->setData(self::SSO_TOKEN, $user->getSsoToken());
         $this->authSession->processLogin();
+        $this->bypassTwoFactorAuth();
     }
 
-    protected function getAdminUserByEmail(string $email): \Magento\Framework\DataObject
+    protected function bypassTwoFactorAuth(): void
     {
-        $collection = $this->userCollectionFactory->create();
-        $collection->addFilter('email', $email);
+        if (!$this->moduleManager->isEnabled('Magento_TwoFactorAuth')) {
+            return;
+        }
 
-        return $collection->getFirstItem();
+        $this->tfaSession->grantAccess();
     }
 }
