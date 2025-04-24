@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace MageSuite\Sso\Plugin\Magento\Backend\Block\Widget\Form\Generic;

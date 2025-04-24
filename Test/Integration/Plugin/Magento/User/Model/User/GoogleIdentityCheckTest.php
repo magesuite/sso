@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace MageSuite\Sso\Test\Integration\Plugin\Magento\User\Model\User;
@@ -70,7 +71,7 @@ class GoogleIdentityCheckTest extends \PHPUnit\Framework\TestCase
         $user = $this->authSession->getUser();
         try {
             $user->performIdentityCheck($this->ssoSessionManager->getSsoToken());
-        } catch (\Magento\Framework\Exception\State\UserLockedException|\Magento\Framework\Exception\AuthenticationException $e) {
+        } catch (\Magento\Framework\Exception\State\UserLockedException | \Magento\Framework\Exception\AuthenticationException $e) {
             $this->fail('SSO user should pass identity check');
         }
     }

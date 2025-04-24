@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace MageSuite\Sso\Model\Validator;
@@ -23,7 +24,6 @@ class SsoUserValidator
         }
 
         [$emailUser, $emailDomain] = explode('@', $userEmail, 2);
-
 
         return in_array($emailDomain, $this->configuration->getWhitelistedEmailDomains());
     }
