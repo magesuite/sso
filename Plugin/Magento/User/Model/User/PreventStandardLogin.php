@@ -7,19 +7,13 @@ namespace MageSuite\Sso\Plugin\Magento\User\Model\User;
 class PreventStandardLogin
 {
     public function __construct(
-        protected \Magento\User\Model\ResourceModel\User $userResource,
-        protected \MageSuite\Sso\Helper\Configuration $configuration
-    ) {}
+        protected \MageSuite\Sso\Model\Validator\SsoUserValidator $ssoUserValidator,
+    ) {
+    }
 
-    public function beforeAuthenticate(\Magento\User\Model\User $subject, string $username, string $password): void
+    public function beforeVerifyIdentity(\Magento\User\Model\User $subject): void
     {
-        if (!$this->configuration->isEnabled()) {
-            return;
-        }
-
-        $user = $this->userResource->loadByUsername($username);
-
-        if (!empty($user['allow_single_sign_on'])) {
+        if ($this->ssoUserValidator->validate($subject)) {
             throw new \Magento\Framework\Exception\AuthenticationException(
                 __('Login is restricted to Single Sign-On.')
             );

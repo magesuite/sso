@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MageSuite\Sso\Block\Sso;
+namespace MageSuite\Sso\Block\Adminhtml\Sso;
 
 class AuthNotice extends \Magento\Backend\Block\Template
 {
-    protected $_template = 'MageSuite_Sso::auth_notice.phtml';
+    protected $_template = 'MageSuite_Sso::auth_notice.phtml'; // phpcs:ignore
 }

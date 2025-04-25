@@ -7,12 +7,12 @@ namespace MageSuite\Sso\ViewModel;
 class GoogleAccountData implements \Magento\Framework\View\Element\Block\ArgumentInterface
 {
     public function __construct(
-        protected \MageSuite\Sso\Service\LoginManagement $loginManagement
+        protected \MageSuite\Sso\Model\SsoSessionManager $ssoSessionManager,
     ) {
     }
 
     public function getGoogleLoginUrl(): string
     {
-        return $this->loginManagement->getClient()->createAuthUrl();
+        return $this->ssoSessionManager->getAuthUrl();
     }
 }

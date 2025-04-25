@@ -7,13 +7,13 @@ namespace MageSuite\Sso\Plugin\Magento\User\Model\Backend\Config\ObserverConfig;
 class SsoDisableForcedPasswordChange
 {
     public function __construct(
-        protected \Magento\Backend\Model\Auth\Session $authSession,
+        protected \MageSuite\Sso\Model\SsoSessionManager $ssoSessionManager,
     ) {
     }
 
     public function afterIsPasswordChangeForced(\Magento\User\Model\Backend\Config\ObserverConfig $subject, bool $result): bool
     {
-        if ($this->authSession->getUser() && (bool)$this->authSession->getUser()->getData('allow_single_sign_on')) {
+        if ($this->ssoSessionManager->isLoggedBySso()) {
             return false;
         }
 
