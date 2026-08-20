@@ -13,6 +13,7 @@ class Authentication
         protected \Magento\Framework\Module\Manager $moduleManager,
         protected \MageSuite\Sso\Model\Validator\SsoUserValidator $ssoUserValidator,
         protected \Magento\TwoFactorAuth\Api\TfaSessionInterface $tfaSession,
+        protected \Magento\User\Model\ResourceModel\User $userResource
     ) {
     }
 
@@ -27,6 +28,7 @@ class Authentication
         $this->authSession->setUser($user);
         $this->authSession->setData(self::SSO_TOKEN, $user->getSsoToken());
         $this->authSession->processLogin();
+        $this->userResource->recordLogin($user);
         $this->bypassTwoFactorAuth();
     }
 
