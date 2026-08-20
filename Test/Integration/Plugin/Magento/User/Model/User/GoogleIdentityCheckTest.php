@@ -29,7 +29,7 @@ class GoogleIdentityCheckTest extends \PHPUnit\Framework\TestCase
                 $objectManager->get(\Magento\Framework\Encryption\EncryptorInterface::class)
             ]
         )->getMock();
-        
+
         $objectManager->addSharedInstance(
             $this->ssoUserProviderMock,
             \MageSuite\Sso\Service\SsoUserProvider::class,
